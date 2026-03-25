@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "github-code-evaluator"
+version = "0.1.0"
+description = "Clone and evaluate ML repos (VLA/VLM/diffusion) with OpenClaw agents, QA, metrics, SQLite, GUI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5",
+    "streamlit>=1.31",
+    "pillow>=10.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+qa = ["opencv-python-headless>=4.9"]
+dev = ["pytest>=8.0", "ruff>=0.3"]
+
+[project.scripts]
+github-code-eval = "github_code_evaluator.cli:main"
+github-code-eval-gui = "github_code_evaluator.gui:_cli_entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/github_code_evaluator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
